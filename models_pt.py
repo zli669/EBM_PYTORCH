@@ -43,7 +43,9 @@ class ResNet128(object):
 
     def forward(self, inp: torch.Tensor, weights: Dict[str, Dict[str, torch.Tensor]], reuse: bool = False, scope: str = '',
                 stop_grad: bool = False, label: Optional[torch.Tensor] = None, stop_at_grad: bool = False, stop_batch: bool = False):
-        weights = copy.deepcopy(weights)
+        # weights = copy.deepcopy(weights)
+        weights = {k: {kk: vv.clone() for kk, vv in v.items()} for k, v in weights.items()}
+        
         batch = inp.shape[0]
 
         if not getattr(FLAGS, 'cclass', False):

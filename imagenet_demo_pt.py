@@ -72,7 +72,7 @@ def main():
 
     ims = []
 
-    with profile(activities=[ProfilerActivity.CPU], record_shapes=True) as prof:
+    with profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA], record_shapes=True) as prof:
         # --- Begin step 0 math (match TF order) ---
         # x_mod = x_mod + Normal(0, 0.005)
         x_mod = x_mod + torch.randn_like(x_mod) * 0.005
